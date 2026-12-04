@@ -61,6 +61,7 @@ MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret_key
 UPSTASH_REDIS_REST_URL=your_upstash_redis_url
 UPSTASH_REDIS_REST_TOKEN=your_upstash_redis_token
+CLIENT_URL=http://localhost:5173
 ```
 
 Start the backend server:
@@ -76,6 +77,15 @@ The backend will run on `http://localhost:5001`.
 ```bash
 cd ../frontend
 npm install
+```
+
+Create a `.env` file inside the `frontend` directory so the app talks to your local backend:
+```env
+VITE_API_URL=http://localhost:5001/api
+```
+
+Start the frontend:
+```bash
 npm run dev
 ```
 

@@ -11,10 +11,11 @@ import authMiddleware from "./middleware/authMiddleware.js";
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5001;
 
 app.use(
   cors({
-    origin: "https://thinkboard-y246.onrender.com",
+    origin: process.env.CLIENT_URL || "https://thinkboard-y246.onrender.com",
   }),
 );
 app.use(express.json());
@@ -24,7 +25,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/notes", authMiddleware, notesRoutes);
 
 connectDB().then(() => {
-  app.listen(5001, () => {
-    console.log("Server started on Port: 5001");
+  app.listen(PORT, () => {
+    console.log(`Server started on Port: ${PORT}`);
   });
 });
